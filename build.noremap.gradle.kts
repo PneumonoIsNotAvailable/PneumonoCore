@@ -116,7 +116,7 @@ publishMods {
 		}
 	}
 
-	if (stonecutter.current.project == "26.3") {
+	if (stonecutter.current.project == "26.4") {
 		discord {
 			webhookUrl = discordToken
 
