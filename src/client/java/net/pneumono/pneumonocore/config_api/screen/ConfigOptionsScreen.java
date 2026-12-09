@@ -34,7 +34,7 @@ import net.minecraft.client.gui.components.SpriteIconButton;
  *///?}
 
 public abstract class ConfigOptionsScreen extends Screen {
-    //? if >26.3 {
+    //? if >=26.3 {
     public static final URI KOFI_LINK = URI.create("https://ko-fi.com/pneumono");
     //?} else {
     /*public static final String KOFI_LINK = "https://ko-fi.com/pneumono";

@@ -13,8 +13,8 @@ import org.jetbrains.annotations.Nullable;
 //? if >=26.4 {
 import net.minecraft.core.HolderGetter;
 //?} else if >=1.21.2 {
-import net.minecraft.resources.RegistryOps;
-//?} else {
+/*import net.minecraft.resources.RegistryOps;
+*///?} else {
 /*import net.minecraft.core.HolderLookup;
 *///?}
 
