@@ -60,12 +60,20 @@ public abstract class AbstractConfigListEntry extends ContainerObjectSelectionLi
     public abstract boolean shouldDisplay();
 
     @Override
-    //? if >=26.1 {
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+    //? if >=26.4 {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+        int x = getX();
+        int y = getY();
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        float tickDelta = graphics.partialTicks();
+        int entryHeight = getContentHeight();
+    //?} else if >=26.1 {
+    /*public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
         int x = getX();
         int y = getY();
         int entryHeight = getContentHeight();
-    //?} else if >=1.21.9 {
+    *///?} else if >=1.21.9 {
     /*public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
         int x = getX();
         int y = getY();

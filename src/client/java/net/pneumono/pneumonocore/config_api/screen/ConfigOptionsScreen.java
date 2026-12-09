@@ -168,11 +168,17 @@ public abstract class ConfigOptionsScreen extends Screen {
     }
 
     @Override
-    public void /*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(/*? if >=26.1 {*/GuiGraphicsExtractor/*?} else {*//*GuiGraphics*//*?}*/ graphics, int mouseX, int mouseY, float delta) {
+    public void /*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(/*? if >=26.1 {*/GuiGraphicsExtractor/*?} else {*//*GuiGraphics*//*?}*/ graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float delta*//*?}*/) {
         //? if <1.20.2 {
         /*this.renderBackground(graphics);
         *///?}
-        super./*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(graphics, mouseX, mouseY, delta);
+        //? if >=26.4 {
+        super.extractRenderState(graphics);
+        //?} else if >=26.1 {
+        /*super.extractRenderState(graphics, mouseX, mouseY, tickDelta);
+        *///?} else {
+        /*super.render(graphics, mouseX, mouseY, tickDelta);
+        *///?}
         graphics./*? if >=26.1 {*/centeredText/*?} else {*//*drawCenteredString*//*?}*/(this.font, this.title, this.width / 2, 10, CommonColors.WHITE);
     }
 

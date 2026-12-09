@@ -36,6 +36,12 @@ public class EnumConfigurationEntry<T extends Enum<T>> extends AbstractConfigura
 
         this.cycleButton.setX(x + getWidgetStartX());
         this.cycleButton.setY(y);
-        this.cycleButton./*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(graphics, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.cycleButton.extractRenderState(graphics);
+        //?} else if >=26.1 {
+        /*this.cycleButton.extractRenderState(graphics, mouseX, mouseY, tickDelta);
+        *///?} else {
+        /*this.cycleButton.render(graphics, mouseX, mouseY, tickDelta);
+        *///?}
     }
 }

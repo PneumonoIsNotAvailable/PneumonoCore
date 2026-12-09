@@ -72,7 +72,6 @@ public class ConfigApiRegistry {
 
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             PneumonoCoreTestConfigs.registerTestConfigs();
-            ServerConfigCommandRegistry.registerServerConfigCommand(PneumonoCoreTestConfigs.MOD_ID, "servertestconfigs");
         }
     }
 

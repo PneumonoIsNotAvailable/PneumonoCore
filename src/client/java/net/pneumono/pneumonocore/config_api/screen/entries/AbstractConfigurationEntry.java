@@ -152,7 +152,13 @@ public abstract class AbstractConfigurationEntry<T, C extends AbstractConfigurat
 
         this.resetWidget.setX(x + getRowEndXOffset() - this.resetWidget.getWidth());
         this.resetWidget.setY(y);
-        this.resetWidget./*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(graphics, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.resetWidget.extractRenderState(graphics);
+        //?} else if >=26.1 {
+        /*this.resetWidget.extractRenderState(graphics, mouseX, mouseY, tickDelta);
+        *///?} else {
+        /*this.resetWidget.render(graphics, mouseX, mouseY, tickDelta);
+        *///?}
     }
 
     /**

@@ -2,7 +2,6 @@ package net.pneumono.pneumonocore.config_api.screen.components;
 
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class IntegerConfigSliderButton extends AbstractSliderButton {
     private final SliderChangeAction action;
@@ -27,7 +26,7 @@ public class IntegerConfigSliderButton extends AbstractSliderButton {
     }
 
     public void setValue(int value) {
-        this.value = toPercentage(Mth.clamp(value, this.min, this.max), this.min, this.max);
+        this.value = toPercentage(Math.clamp(value, this.min, this.max), this.min, this.max);
         updateMessage();
     }
 

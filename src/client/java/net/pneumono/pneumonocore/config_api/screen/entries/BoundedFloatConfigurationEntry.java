@@ -34,6 +34,12 @@ public class BoundedFloatConfigurationEntry extends AbstractConfigurationEntry<F
 
         this.sliderButton.setX(x + getWidgetStartX());
         this.sliderButton.setY(y);
-        this.sliderButton./*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(graphics, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.sliderButton.extractRenderState(graphics);
+        //?} else if >=26.1 {
+        /*this.sliderButton.extractRenderState(graphics, mouseX, mouseY, tickDelta);
+        *///?} else {
+        /*this.sliderButton.render(graphics, mouseX, mouseY, tickDelta);
+        *///?}
     }
 }

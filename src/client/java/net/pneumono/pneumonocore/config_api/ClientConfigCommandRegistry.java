@@ -17,29 +17,17 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.lit
 *///?}
 
 @SuppressWarnings("unused")
+@Deprecated(forRemoval = true)
 public final class ClientConfigCommandRegistry {
+    /**
+     * @deprecated This was kind of useless anyway and is now annoying for me to maintain
+     */
+    @Deprecated(forRemoval = true)
     public static void registerClientConfigCommand(String modId, String commandName) {
-        ConfigSuggestionProvider<FabricClientCommandSource> configSuggestionProvider =
-                new ConfigSuggestionProvider<>(modId);
 
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
-                dispatcher.register(literal(commandName)
-                        .then(literal("get")
-                                .then(argument("config", StringArgumentType.string())
-                                        .suggests(configSuggestionProvider)
-                                        .executes(context -> {
-                                            context.getSource().sendFeedback(Component.literal(getConfigValueString(
-                                                    modId, StringArgumentType.getString(context, "config")
-                                            )).withStyle(ChatFormatting.AQUA));
-
-                                            return 1;
-                                        })
-                                )
-                        )
-                )
-        );
     }
 
+    @Deprecated(forRemoval = true)
     public static String getConfigValueString(String modId, String name) {
         ConfigFile modConfigs = ConfigApi.getConfigFile(modId);
         if (modConfigs != null) {

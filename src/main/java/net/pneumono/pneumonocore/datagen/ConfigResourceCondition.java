@@ -10,7 +10,9 @@ import net.pneumono.pneumonocore.config_api.registry.ConfigApiRegistry;
 import net.pneumono.pneumonocore.util.CodecUtil;
 import org.jetbrains.annotations.Nullable;
 
-//? if >=1.21.2 {
+//? if >=26.4 {
+import net.minecraft.core.HolderGetter;
+//? else if >=1.21.2 {
 import net.minecraft.resources.RegistryOps;
 //?} else {
 /*import net.minecraft.core.HolderLookup;
@@ -46,7 +48,7 @@ public record ConfigResourceCondition(Identifier configuration, Operator operato
     //? if >=1.20.5 {
     @Override
     //?}
-    public boolean test(@Nullable /*? if >=1.21.2 {*/RegistryOps.RegistryInfoLookup/*?} else {*//*HolderLookup.Provider*//*?}*/ registryInfo) {
+    public boolean test(@Nullable /*? if >=26.4 {*/HolderGetter.Provider/*?} else if >=1.21.2 {*//*RegistryOps.RegistryInfoLookup*//*?} else {*//*HolderLookup.Provider*//*?}*/ registryInfo) {
         AbstractConfiguration<?> config = ConfigApi.getConfig(configuration);
         if (config == null) {
             return false;

@@ -37,6 +37,12 @@ public class BooleanConfigurationEntry extends AbstractConfigurationEntry<Boolea
 
         this.toggleButton.setX(x + getWidgetStartX());
         this.toggleButton.setY(y);
-        this.toggleButton./*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(graphics, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.toggleButton.extractRenderState(graphics);
+        //?} else if >=26.1 {
+        /*this.toggleButton.extractRenderState(graphics, mouseX, mouseY, tickDelta);
+        *///?} else {
+        /*this.toggleButton.render(graphics, mouseX, mouseY, tickDelta);
+        *///?}
     }
 }

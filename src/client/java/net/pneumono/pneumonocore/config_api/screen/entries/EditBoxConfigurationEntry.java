@@ -86,7 +86,13 @@ public abstract class EditBoxConfigurationEntry<T, C extends AbstractConfigurati
 
         this.editBox.setX(x + getWidgetStartX());
         this.editBox.setY(y);
-        this.editBox./*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(graphics, mouseX, mouseY, tickDelta);
+        //? if >=26.4 {
+        this.editBox.extractRenderState(graphics);
+        //?} else if >=26.1 {
+        /*this.editBox.extractRenderState(graphics, mouseX, mouseY, tickDelta);
+        *///?} else {
+        /*this.editBox.render(graphics, mouseX, mouseY, tickDelta);
+        *///?}
     }
 
     @Override
