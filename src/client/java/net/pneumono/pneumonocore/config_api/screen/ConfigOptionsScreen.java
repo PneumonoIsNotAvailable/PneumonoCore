@@ -168,7 +168,7 @@ public abstract class ConfigOptionsScreen extends Screen {
     }
 
     @Override
-    public void /*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(/*? if >=26.1 {*/GuiGraphicsExtractor/*?} else {*//*GuiGraphics*//*?}*/ graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float delta*//*?}*/) {
+    public void /*? if >=26.1 {*/extractRenderState/*?} else {*//*render*//*?}*/(/*? if >=26.1 {*/GuiGraphicsExtractor/*?} else {*//*GuiGraphics*//*?}*/ graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float tickDelta*//*?}*/) {
         //? if <1.20.2 {
         /*this.renderBackground(graphics);
         *///?}

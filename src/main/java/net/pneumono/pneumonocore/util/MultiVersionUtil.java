@@ -13,6 +13,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -34,6 +35,14 @@ public class MultiVersionUtil {
     @Deprecated(forRemoval = true)
     public static Level getWorld(Entity entity) {
         return entity.level();
+    }
+
+    public static int clamp(int value, int min, int max) {
+        //? if >=26.4 {
+        return Math.clamp(value, min, max);
+        //?} else {
+        /*return Mth.clamp(value, min, max);
+        *///?}
     }
 
     public static <T> void putObjectWithCodec(RegistryAccess registryAccess, CompoundTag compound, String key, Codec<T> codec, T object) {
