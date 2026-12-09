@@ -1,1 +1,2 @@
-- Added support for 26.3.X
+- Added support for 26.4
+- Removed ServerConfigCommandRegistry and ClientConfigCommandRegistry
